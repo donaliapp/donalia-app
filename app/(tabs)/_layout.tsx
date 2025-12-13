@@ -1,59 +1,78 @@
-import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { useColorScheme } from "@/components/useColorScheme";
+import { TAB_BAR } from "@/constants/TabBar";
+import { Platform } from "react-native";
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+export default function TabsLayout() {
+    const colorScheme = useColorScheme();
+    const isDark = colorScheme === "dark";
 
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
+    return (
+        <Tabs
+            screenOptions={{
+                headerShown: false,
+                tabBarActiveTintColor: "#6DBFAF",
+                tabBarInactiveTintColor: isDark ? "#B3C0BE" : "#6B7775",
+                tabBarStyle: {
+                    backgroundColor: isDark ? "#0F1414" : "#FFFFFF",
+                    borderTopWidth: 1,
+                    borderTopColor: isDark ? "#232A2A" : "#E5E7E6",
+                    height: Platform.OS === 'ios' ? 85 : TAB_BAR.height, // Altura con safe area en iOS
+                    paddingTop: TAB_BAR.paddingTop,
+                    paddingBottom: Platform.OS === 'ios' ? 25 : 8, // Safe area para iPhone
+                },
+                tabBarLabelStyle: {
+                    fontSize: TAB_BAR.labelFontSize,
+                    fontWeight: TAB_BAR.labelFontWeight,
+                },
+                tabBarIconStyle: {
+                    marginTop: 2,
+                },
+                tabBarShowLabel: false,
+            }}
+        >
+            <Tabs.Screen
+                name="index"
+                options={{
+                    title: "Inicio",
+                    tabBarIcon: ({ color, focused }) => (
+                        <Ionicons
+                            name={focused ? "home" : "home-outline"}
+                            size={TAB_BAR.iconSize}
+                            color={color}
+                        />
+                    ),
+                }}
+            />
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+            <Tabs.Screen
+                name="create"
+                options={{
+                    title: "Publicar",
+                    tabBarIcon: ({ color, focused }) => (
+                        <Ionicons
+                            name={focused ? "add-circle" : "add-circle-outline"}
+                            size={TAB_BAR.iconSize}
+                            color={color}
+                        />
+                    ),
+                }}
+            />
 
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+            <Tabs.Screen
+                name="profile"
+                options={{
+                    title: "Perfil",
+                    tabBarIcon: ({ color, focused }) => (
+                        <Ionicons
+                            name={focused ? "person" : "person-outline"}
+                            size={TAB_BAR.iconSize}
+                            color={color}
+                        />
+                    ),
+                }}
+            />
+        </Tabs>
+    );
 }

@@ -34,7 +34,7 @@ type Props = {
 export function CategoryBadge({ category }: Props) {
     return (
         <View
-            className={`self-start px-2 py-0.5 rounded-full ${CATEGORY_STYLES[category]}`}
+            className={` border border-border-soft self-start px-2 py-0.5 rounded-full ${CATEGORY_STYLES[category]}`}
         >
             <Text variant="caption">
                 {CATEGORY_LABELS[category]}

@@ -5,7 +5,21 @@ module.exports = {
     "./components/**/*.{js,jsx,ts,tsx}",
     "./screens/**/*.{js,jsx,ts,tsx}",
   ],
+
   darkMode: "class",
+
+  // 👇 ESTO ES LO QUE FALTABA
+  safelist: [
+    "text-h1",
+    "text-h2",
+    "text-h3",
+    "text-h4",
+    "text-body",
+    "text-body-sm",
+    "text-caption",
+    "text-button",
+  ],
+
   theme: {
     extend: {
       /* 🎨 SEMANTIC COLORS — DONALIA */

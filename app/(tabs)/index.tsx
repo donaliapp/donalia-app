@@ -1,36 +1,36 @@
 import { Screen } from "@/components/ui/Screen";
-import { Card } from "@/components/ui/Card";
-import { Text } from "@/components/ui/Text";
-import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
-import { Avatar } from "@/components/ui/Avatar";
-import { PostCard } from "@/components/ui/PostCard";
-import { View } from "react-native";
+import { PostList } from "@/components/ui/PostList";
+import { PostCategory } from "@/types/post";
+
+
+const POSTS = [
+    {
+        id: "1",
+        title: "Regalo bicicleta",
+        description: "Bicicleta en buen estado",
+        category: "PRODUCT" as PostCategory,
+        author: { name: "Laura" },
+    },
+    {
+        id: "2",
+        title: "Presto coche",
+        description: "Coche con 4 años",
+        category: "PRODUCT" as PostCategory,
+        author: { name: "Juan" },
+    },
+    {
+        id: "3",
+        title: "Regalo alimentos",
+        description: "Alimentos para perro",
+        category: "PRODUCT" as PostCategory,
+        author: { name: "Juan" },
+    },
+];
 
 export default function Index() {
-  return (
-    <Screen className="gap-section">
-
-      <Card className="p-card gap-stack">
-        <Text variant="h2">Entrar</Text>
-        <Input label="Email" />
-        <View className="w-full">
-          <Button title="Entrar" />
-        </View>
-      </Card>
-
-      <View className="items-center">
-        <Avatar name="Donalia" size="lg" />
-      </View>
-
-      <PostCard
-        title="Titulo"
-        description="Descripcion"
-        category="PRODUCT"
-        author={{ name: "Donalia" }}
-        rewardAmount={10}
-      />
-
-    </Screen>
-  );
+    return (
+        <Screen>
+            <PostList posts={POSTS} />
+        </Screen>
+    );
 }
