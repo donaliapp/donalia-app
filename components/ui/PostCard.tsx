@@ -1,11 +1,8 @@
 import { View, Pressable } from "react-native";
 import { Card } from "@/components/ui/Card";
 import { Text } from "@/components/ui/Text";
-import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { CategoryBadge } from "./CategoryBadge";
-
-
 
 type PostCategory =
     | "PRODUCT"
@@ -27,8 +24,6 @@ type Props = {
     onPress?: () => void;
 };
 
-
-
 export function PostCard({
     title,
     description,
@@ -39,36 +34,32 @@ export function PostCard({
 }: Props) {
     return (
         <Pressable onPress={onPress}>
-            <Card className="p-card gap-stack">
-                {/* Header */}
-                <View className="flex-row items-center gap-inline">
-                    <Avatar name={author.name} uri={author.avatarUrl} />
+            <Card className="p-card gap-2">
+                {/* Top meta */}
+                <View className="flex-row items-center justify-between">
+                    <CategoryBadge category={category} />
 
-                    <View className="flex-1">
-                        <Text variant="body">{author.name}</Text>
-                        <CategoryBadge category={category} />
-                    </View>
+                    {rewardAmount && (
+                        <Text variant="caption" className="text-primary">
+                            {rewardAmount} €
+                        </Text>
+                    )}
                 </View>
 
-                {/* Content */}
+                {/* Main content */}
                 <View className="gap-1">
                     <Text variant="h4">{title}</Text>
-                    <Text variant="body-sm" className="text-secondary">
+                    <Text variant="body-sm" className="text-muted">
                         {description}
                     </Text>
                 </View>
 
-                {/* Footer */}
-                <View className="flex-row items-center justify-between">
-                    {rewardAmount ? (
-                        <Text variant="body" className="text-primary">
-                            {rewardAmount} €
-                        </Text>
-                    ) : (
-                        <View />
-                    )}
-
-                    <Button title="Ver" size="inline" />
+                {/* Author */}
+                <View className="flex-row items-center gap-inline pt-xs">
+                    <Avatar name={author.name} uri={author.avatarUrl} />
+                    <Text variant="caption" className="text-muted">
+                        {author.name}
+                    </Text>
                 </View>
             </Card>
         </Pressable>
