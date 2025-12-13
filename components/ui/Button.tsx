@@ -16,11 +16,12 @@ export function Button({
     size = "full",
     ...props
 }: Props) {
-    const base = "h-12 w-full rounded-md flex items-center justify-center px-button";
+    const base =
+        "h-12 rounded-md flex-row items-center justify-center px-button";
 
-    const widthStyles = {
+    const sizeStyles = {
         full: "w-full",
-        inline: "w-auto",
+        inline: "self-start",
     };
 
     const variantStyles = {
@@ -38,15 +39,11 @@ export function Button({
     return (
         <Pressable
             {...props}
-            className={`${base} ${widthStyles[size]} ${variantStyles[variant]}`}
+            className={`${base} ${sizeStyles[size]} ${variantStyles[variant]}`}
         >
-            <Text
-                variant="button"
-                className={textStyles[variant]}
-            >
+            <Text variant="button" className={textStyles[variant]}>
                 {title}
             </Text>
-
         </Pressable>
     );
 }

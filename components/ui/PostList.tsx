@@ -20,6 +20,7 @@ type Props = {
     onPressPost?: (post: Post) => void;
 };
 
+
 export function PostList({ posts, onPressPost }: Props) {
     if (posts.length === 0) {
         return (

@@ -28,47 +28,49 @@ type Props = {
 };
 
 
+
 export function PostCard({
     title,
     description,
     category,
     author,
     rewardAmount,
+    onPress,
 }: Props) {
     return (
-        <Card className="p-card gap-stack">
-            {/* Header */}
-            <View className="flex-row items-center gap-inline">
-                <Avatar name={author.name} uri={author.avatarUrl} />
+        <Pressable onPress={onPress}>
+            <Card className="p-card gap-stack">
+                {/* Header */}
+                <View className="flex-row items-center gap-inline">
+                    <Avatar name={author.name} uri={author.avatarUrl} />
 
-                <View className="flex-1">
-                    <Text variant="body">{author.name}</Text>
-
-                    <CategoryBadge category={category} />
-
+                    <View className="flex-1">
+                        <Text variant="body">{author.name}</Text>
+                        <CategoryBadge category={category} />
+                    </View>
                 </View>
-            </View>
 
-            {/* Content */}
-            <View className="gap-1">
-                <Text variant="h4">{title}</Text>
-                <Text variant="body-sm" className="text-secondary">
-                    {description}
-                </Text>
-            </View>
-
-            {/* Footer */}
-            <View className="flex-row items-center justify-between">
-                {rewardAmount ? (
-                    <Text variant="body" className="text-primary">
-                        {rewardAmount} €
+                {/* Content */}
+                <View className="gap-1">
+                    <Text variant="h4">{title}</Text>
+                    <Text variant="body-sm" className="text-secondary">
+                        {description}
                     </Text>
-                ) : (
-                    <View />
-                )}
+                </View>
 
-                <Button title="Ver" size="inline" />
-            </View>
-        </Card>
+                {/* Footer */}
+                <View className="flex-row items-center justify-between">
+                    {rewardAmount ? (
+                        <Text variant="body" className="text-primary">
+                            {rewardAmount} €
+                        </Text>
+                    ) : (
+                        <View />
+                    )}
+
+                    <Button title="Ver" size="inline" />
+                </View>
+            </Card>
+        </Pressable>
     );
 }

@@ -10,6 +10,17 @@ type TextVariant =
     | "caption"
     | "button";
 
+const variantClasses: Record<TextVariant, string> = {
+    h1: "text-h1",
+    h2: "text-h2",
+    h3: "text-h3",
+    h4: "text-h4",
+    body: "text-body",
+    "body-sm": "text-body-sm",
+    caption: "text-caption",
+    button: "text-button",
+};
+
 type Props = TextProps & {
     variant?: TextVariant;
     className?: string;
@@ -23,7 +34,7 @@ export function Text({
     return (
         <RNText
             {...props}
-            className={`font-inter text-${variant} ${className}`}
+            className={`font-inter text-foreground ${variantClasses[variant]} ${className}`}
         />
     );
 }

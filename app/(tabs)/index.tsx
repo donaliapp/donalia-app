@@ -1,36 +1,50 @@
-import { Screen } from "@/components/ui/Screen";
-import { Card } from "@/components/ui/Card";
-import { Text } from "@/components/ui/Text";
-import { Input } from "@/components/ui/Input";
-import { Button } from "@/components/ui/Button";
-import { Avatar } from "@/components/ui/Avatar";
-import { PostCard } from "@/components/ui/PostCard";
 import { View } from "react-native";
+import { Screen } from "@/components/ui/Screen";
+import { PostList } from "@/components/ui/PostList";
+import { Text } from "@/components/ui/Text";
+import { Button } from "@/components/ui/Button";
+import { PostCategory } from "@/types/post";
+
+type Post = {
+  id: string;
+  title: string;
+  description: string;
+  category: PostCategory;
+  author: {
+    name: string;
+  };
+  rewardAmount?: number;
+};
+
+const POSTS: Post[] = [
+  {
+    id: "1",
+    title: "Regalo bicicleta",
+    description: "Bicicleta en buen estado",
+    category: "PRODUCT",
+    author: { name: "Laura" },
+  },
+  {
+    id: "2",
+    title: "Ayuda con mudanza",
+    description: "Este viernes por la tarde",
+    category: "HELP",
+    author: { name: "Miguel" },
+    rewardAmount: 15,
+  },
+];
 
 export default function Index() {
   return (
-    <Screen className="gap-section">
-
-      <Card className="p-card gap-stack">
-        <Text variant="h2">Entrar</Text>
-        <Input label="Email" />
-        <View className="w-full">
-          <Button title="Entrar" />
-        </View>
-      </Card>
-
-      <View className="items-center">
-        <Avatar name="Donalia" size="lg" />
+    <Screen>
+      {/* Header */}
+      <View className="flex-row items-center justify-between py-sm px-md">
+        <Text variant="h3">Donalia</Text>
+        <Button title="Entrar" size="inline" variant="secondary" />
       </View>
 
-      <PostCard
-        title="Titulo"
-        description="Descripcion"
-        category="PRODUCT"
-        author={{ name: "Donalia" }}
-        rewardAmount={10}
-      />
-
+      {/* Feed */}
+      <PostList posts={POSTS} />
     </Screen>
   );
 }
