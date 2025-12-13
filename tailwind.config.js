@@ -8,6 +8,7 @@ module.exports = {
   darkMode: "class",
   theme: {
     extend: {
+      /* 🎨 Colores — Donalia */
       colors: {
         /* 🌞 LIGHT MODE ------------------------------------------------ */
 
@@ -50,6 +51,7 @@ module.exports = {
         success: "#6DBFAF",
 
         /* 🌙 DARK MODE ------------------------------------------------- */
+
         // Primary
         "dark-primary": "#4A8F83",
         "dark-primary-dark": "#3A7268",
@@ -89,12 +91,57 @@ module.exports = {
         "dark-success": "#4A8F83",
       },
 
-      /* 🔤 Tipografías -------------------------------------------------- */
+      /* 🔤 Tipografía — Donalia Tokens */
       fontFamily: {
         inter: ["Inter"],
-        interMedium: ["InterMedium"],
-        interSemiBold: ["InterSemiBold"],
-        interBold: ["InterBold"],
+      },
+      spacing: {
+        // Base scale
+        xs: "4px",
+        sm: "8px",
+        md: "12px",
+        lg: "16px",
+        xl: "24px",
+        "2xl": "32px",
+        "3xl": "40px",
+
+        // Semantic tokens
+        screen: "24px",
+        card: "16px",
+        section: "32px",
+        stack: "12px",
+        inline: "8px",
+        button: "12px",
+      },
+      borderRadius: {
+        sm: "6px",
+        md: "10px",
+        lg: "16px",
+        xl: "24px",
+        full: "9999px",
+      },
+      // Borders
+      "border-base": "#D9DEDD",
+      "border-soft": "#EEF1F1",
+      "border-strong": "#9AA7A4",
+      boxShadow: {
+        xs: "0 1px 2px rgba(0, 0, 0, 0.04)",
+        sm: "0 2px 6px rgba(0, 0, 0, 0.06)",
+        md: "0 6px 16px rgba(0, 0, 0, 0.08)",
+        lg: "0 12px 32px rgba(0, 0, 0, 0.12)",
+      },
+
+      fontSize: {
+        // Headings
+        h1: ["32px", { lineHeight: "40px", fontWeight: "600" }],
+        h2: ["24px", { lineHeight: "32px", fontWeight: "600" }],
+        h3: ["20px", { lineHeight: "28px", fontWeight: "500" }],
+        h4: ["16px", { lineHeight: "24px", fontWeight: "500" }],
+
+        // Body
+        body: ["16px", { lineHeight: "24px", fontWeight: "400" }],
+        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        caption: ["12px", { lineHeight: "16px", fontWeight: "500" }],
       },
     },
   },
